@@ -1,26 +1,150 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Disable dark mode */
+@custom-variant dark (&:where(.never));
+
+@theme {
+  --color-border: #e2e8f0;
+  --color-input: #e2e8f0;
+  --color-ring: #1d4ed8;
+  --color-background: #f0f4f9;
+  --color-foreground: #0f172a;
+  --color-surface: #ffffff;
+
+  --color-primary: #1d4ed8;
+  --color-primary-foreground: #ffffff;
+
+  --color-secondary: #eff6ff;
+  --color-secondary-foreground: #1d4ed8;
+
+  --color-muted: #f1f5f9;
+  --color-muted-foreground: #475569;
+
+  --color-accent: #dbeafe;
+  --color-accent-foreground: #1e40af;
+
+  --color-destructive: #dc2626;
+  --color-destructive-foreground: #ffffff;
+
+  --color-deloitte: #86BC25;
+  --color-deloitte-dark: #009A44;
+
+  --color-risk-red: #dc2626;
+  --color-risk-amber: #d97706;
+  --color-risk-green: #16a34a;
+
+  --color-card: #ffffff;
+  --color-card-foreground: #0f172a;
+
+  --color-popover: #ffffff;
+  --color-popover-foreground: #0f172a;
+
+  --radius-xl: 12px;
+  --radius-lg: 10px;
+  --radius-md: 8px;
+  --radius-sm: 6px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ── Base Styles ─────────────────────────────────────────────── */
+* {
+  border-color: #e2e8f0;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f0f4f9;
+  color: #0f172a;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* ── Typography ──────────────────────────────────────────────── */
+.font-mono-dm {
+  font-family: 'DM Mono', monospace;
+}
+
+/* ── Terminal animation ──────────────────────────────────────── */
+@keyframes terminal-cursor {
+
+  0%,
+  50% {
+    opacity: 1;
+  }
+
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.terminal-cursor::after {
+  content: '▋';
+  animation: terminal-cursor 1s infinite;
+  color: #86BC25;
+}
+
+/* ── Pulse dot ───────────────────────────────────────────────── */
+@keyframes pulse-dot {
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.5);
+    opacity: 0.5;
+  }
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
+
+/* ── Flow animation ──────────────────────────────────────────── */
+@keyframes flow-dash {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+.animate-flow {
+  animation: flow-dash 1s linear infinite;
+}
+
+/* ── Count up glow ───────────────────────────────────────────── */
+@keyframes score-glow {
+  0% {
+    text-shadow: 0 0 0 transparent;
+  }
+
+  50% {
+    text-shadow: 0 0 12px rgba(29, 78, 216, 0.3);
+  }
+
+  100% {
+    text-shadow: 0 0 0 transparent;
+  }
+}
+
+.animate-score-glow {
+  animation: score-glow 1.5s ease-out;
 }
